@@ -1,0 +1,125 @@
+name: maqra
+description: "Maqra — Pencatat Hafalan Santri"
+publish_to: 'none'
+
+version: 1.0.0+4
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Lokalisasi Bahasa Indonesia untuk widget bawaan Flutter (kalender
+  # showDatePicker, dsb — lihat MaterialApp.localizationsDelegates di
+  # main.dart). flutter_localizations dari Flutter SDK sendiri, jadi
+  # tidak menambah dependency luar. intl SENGAJA "any" (bukan dipin ke
+  # versi tertentu) — flutter_localizations dari SDK sudah mengunci
+  # versi intl yang cocok dengan Flutter SDK terpasang; menulis versi
+  # intl eksplisit di sini berisiko bentrok dengan kuncian itu saat
+  # `flutter pub get`.
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+
+  cupertino_icons: ^1.0.8
+
+  # State management
+  provider: ^6.1.2
+
+  # Fase D — Container Transform (Material Motion) untuk navigasi
+  # kartu/list-item ke layar detail (lihat Audit Motion & UX, Temuan 1
+  # & Rencana Aksi "Peningkatan Besar"). Package resmi tim flutter.dev,
+  # dependency tunggal ke flutter sendiri — tidak menambah beban
+  # dependency lain.
+  animations: ^2.2.0
+
+  # Local database (offline-first)
+  drift: ^2.31.0
+  drift_flutter: ^0.2.2
+  sqlite3_flutter_libs: ^0.5.27
+
+  # UUID v4 primary keys (siap merge multi-device di Fase 2/3)
+  uuid: ^4.5.1
+
+  # Zip/unzip folder foto (santri_photos/ + profile_photo/) jadi satu
+  # file untuk dibackup ke Drive App Folder bareng JSON — lihat
+  # PhotoStorageHelper.zipSemuaFoto/extractZipFoto dan
+  # GoogleDriveBackupService (Fase 3 — Backup foto santri). Sudah jadi
+  # transitive dependency (lewat flutter_launcher_icons) terkunci di
+  # 4.0.9 — dideklarasikan eksplisit di sini karena sekarang dipakai
+  # langsung, bukan cuma transitif.
+  archive: ^4.0.9
+
+  # Path resolution untuk lokasi file database & media lokal
+  path_provider: ^2.1.4
+  path: ^1.9.0
+
+  # Fase 1 UI dan share
+  shared_preferences: ^2.5.3
+  image_picker: ^1.1.2
+  screenshot: ^3.0.0
+  share_plus: ^13.2.0
+  pdf: ^3.11.3
+  printing: ^5.14.2
+  url_launcher: ^6.3.2
+
+  # Settings — "Tentang Aplikasi" (versi app runtime)
+  package_info_plus: ^10.1.0
+
+  # Fase 1 Backup — Google Sign-In + Drive API client (scope drive.appdata)
+  google_sign_in: ^7.1.1
+  googleapis: ^15.0.0
+  # Dipakai langsung (bukan cuma transitif dari googleapis/google_sign_in)
+  # untuk _BearerTokenClient di GoogleDriveBackupService — deklarasi
+  # eksplisit supaya versi tidak diam-diam berubah kalau salah satu
+  # dependency di atas melepas http sebagai transitive dependency-nya.
+  http: ^1.2.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+
+  # Drift code generation
+  drift_dev: ^2.31.0
+  build_runner: ^2.4.13
+
+  # In-memory sqlite untuk unit test repository/DAO (lihat test/)
+  sqlite3: ^2.4.6
+
+  # Mock PathProviderPlatform.instance — dipakai
+  # google_drive_backup_service_test.dart untuk menyuntik direktori
+  # foto temporary saat menguji backup()/restore() end-to-end (lihat
+  # _FakePathProviderPlatform), karena PhotoStorageHelper dipanggil
+  # TANPA parameter baseDir dari GoogleDriveBackupService (perilaku
+  # production asli). Sudah jadi transitive dependency lewat
+  # path_provider sendiri — dideklarasikan eksplisit di sini karena
+  # sekarang diimport langsung oleh kode test.
+  path_provider_platform_interface: ^2.1.3
+  plugin_platform_interface: ^2.1.8
+
+  # App icon generator — lihat konfigurasi flutter_launcher_icons di bawah
+  flutter_launcher_icons: ^0.14.3
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icon/
+    - assets/quran/
+
+# Konfigurasi flutter_launcher_icons.
+# image_path pakai versi flat (background putih) supaya aman untuk iOS
+# (iOS tidak boleh ada transparansi di app icon). Untuk Android dipakai
+# adaptive icon: foreground = logo asli (transparan), background = warna
+# background app Maqra (#FAFAF8), supaya logo tidak terpotong di berbagai
+# bentuk mask launcher (circle, squircle, dll).
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/app_icon_flat.png"
+  min_sdk_android: 21
+  adaptive_icon_background: "#FAFAF8"
+  adaptive_icon_foreground: "assets/icon/app_icon.png"
