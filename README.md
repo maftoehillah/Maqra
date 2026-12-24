@@ -2,11 +2,13 @@
 
 Aplikasi Flutter *offline-first* untuk mencatat hafalan Al-Qur'an santri di pesantren. Data tersimpan di perangkat sehingga tetap berjalan tanpa internet, dengan backup opsional ke Google Drive.
 
+<!-- Buka komentar ini setelah gambar ada di docs/screenshots/
 ## Screenshot
 
 | Daftar Santri | Setoran | Rekap Bulanan |
 | --- | --- | --- |
 | ![Santri](docs/screenshots/santri.png) | ![Setoran](docs/screenshots/setoran.png) | ![Rekap](docs/screenshots/rekap.png) |
+-->
 
 ## Fitur
 
